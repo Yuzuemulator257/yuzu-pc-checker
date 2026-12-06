@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuzu PC Checker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="32" height="32">
+    <div>
+      <h1>Yuzu PC Checker</h1>
+      <p>Unofficial guide tool</p>
+    </div>
+    <a class="site-btn" href="https://yuzu-emulator.org/?utm_source=extension&utm_medium=popup&utm_campaign=header" target="_blank" rel="noopener">Visit Site</a>
+  </header>
+
+  <nav>
+    <button class="tab active" data-tab="check">PC Check</button>
+    <button class="tab" data-tab="fix">Fix Errors</button>
+    <button class="tab" data-tab="guides">Guides</button>
+  </nav>
+
+  <main>
+    <section id="check" class="panel active">
+      <div id="verdict" class="verdict">Checking your PC…</div>
+
+      <table class="specs">
+        <thead><tr><th>Part</th><th>Your PC</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>CPU threads</td><td id="cpu-val">–</td><td id="cpu-st">–</td></tr>
+          <tr><td>RAM</td><td>
+            <select id="ram-sel" aria-label="Your RAM">
+              <option value="4">4 GB</option>
+              <option value="8">8 GB</option>
+              <option value="12">12 GB</option>
+              <option value="16">16 GB</option>
+              <option value="32">32 GB+</option>
+            </select></td><td id="ram-st">–</td></tr>
+          <tr><td>GPU</td><td id="gpu-val">–</td><td id="gpu-st">–</td></tr>
+          <tr><td>OS</td><td id="os-val">–</td><td id="os-st">–</td></tr>
+          <tr><td>Graphics API</td><td id="api-val">–</td><td id="api-st">–</td></tr>
+        </tbody>
+      </table>
+
+      <p class="note">Browsers hide exact hardware details, so this is an estimate. RAM is capped at 8 GB by the browser, so please select your real amount.</p>
+
+      <details class="req">
+        <summary>Archived requirements (PC)</summary>
+        <ul>
+          <li><b>Minimum:</b> i5-4430 / Ryzen 3 1200, GTX 1050 4 GB / RX 550 4 GB, 8 GB RAM (12 GB with integrated graphics), Windows 10 or Linux, OpenGL 4.6 or Vulkan 1.1</li>
+          <li><b>Recommended:</b> i5-11400 / Ryzen 5 3600, GTX 1660 6 GB / RX 5500 8 GB, 16 GB RAM, Windows 11 or current Linux</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="fix" class="panel">
+      <details>
+        <summary>Stuck on the launching screen</summary>
+        <ol>
+          <li>Make sure your legally dumped keys and firmware are installed correctly.</li>
+          <li>Open <b>File → Open Yuzu Folder</b> and check the keys folder.</li>
+          <li>Update your graphics driver and test default graphics settings.</li>
+          <li>Restart and check the log for error details.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Games not showing in the library</summary>
+        <ol>
+          <li>Verify the file is a valid XCI or NSP dump.</li>
+          <li>Extract ZIP, RAR or 7z archives first.</li>
+          <li>Add the folder containing the game, then refresh the library.</li>
+          <li>Still missing? Check file integrity and the log.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Black screen</summary>
+        <ol>
+          <li>Update your GPU driver.</li>
+          <li>Switch between Vulkan and OpenGL in graphics settings.</li>
+          <li>Reset to default settings, then change one option at a time.</li>
+          <li>Check that required firmware and keys are present.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Low FPS or stuttering</summary>
+        <ol>
+          <li>Lower the internal resolution.</li>
+          <li>Try the other graphics backend (Vulkan or OpenGL).</li>
+          <li>Close background apps and use a high-performance power plan.</li>
+          <li>Check whether your PC meets the recommended specs in the PC Check tab.</li>
+        </ol>
+      </details>
+      <a class="cta" href="https://yuzu-emulator.org/?utm_source=extension&utm_medium=popup&utm_campaign=fix" target="_blank" rel="noopener">Read full troubleshooting guide →</a>
+    </section>
+
+    <section id="guides" class="panel">
+      <a class="card" href="https://yuzu-emulator.org/yuzu-emulator-for-windows/?utm_source=extension&utm_medium=popup&utm_campaign=guides" target="_blank" rel="noopener"><b>Windows</b><span>Setup and requirements</span></a>
+      <a class="card" href="https://yuzu-emulator.org/yuzu-emulator-on-linux/?utm_source=extension&utm_medium=popup&utm_campaign=guides" target="_blank" rel="noopener"><b>Linux</b><span>Setup and requirements</span></a>
+      <a class="card" href="https://yuzu-emulator.org/yuzu-emulator-for-android/?utm_source=extension&utm_medium=popup&utm_campaign=guides" target="_blank" rel="noopener"><b>Android</b><span>Device compatibility and setup</span></a>
+      <a class="cta" href="https://yuzu-emulator.org/?utm_source=extension&utm_medium=popup&utm_campaign=guides_home" target="_blank" rel="noopener">Open yuzu-emulator.org →</a>
+    </section>
+  </main>
+
+  <footer>
+    Unofficial informational tool. The original Yuzu project was discontinued in March 2024. Use only game files you legally own.
+    <div>© yuzu-emulator.org</div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

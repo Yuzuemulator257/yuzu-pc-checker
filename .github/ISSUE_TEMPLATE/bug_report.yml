@@ -1,0 +1,28 @@
+name: Bug report
+description: Something is not working correctly
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU shown in the popup
+  - type: textarea
+    id: shot
+    attributes:
+      label: Screenshot
+      description: Drag and drop an image here.
+  - type: markdown
+    attributes:
+      value: Please do not request or share games, ROMs, keys or firmware.
